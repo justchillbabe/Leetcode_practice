@@ -1,19 +1,12 @@
 class Solution {
     public int missingNumber(int[] nums) {
-
-        int allXOR = 0;
-
-        //XOR for all number in length
-        for(int i = 0; i<=nums.length; i++){     
-            allXOR = allXOR^i;
+        int sum = 0;
+        int n = nums.length;
+        for(int i =0;i<n;i++){
+            sum = sum+nums[i];
         }
-
-        //XOR for all number in array
-        for(int value: nums){
-            allXOR = allXOR^value;
-        }
-
-        return allXOR;
-        
+        int actualsum = (n*(n+1))/2;
+        int missing = actualsum - sum;
+        return missing;
     }
 }
